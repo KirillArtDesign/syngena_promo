@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const FRAME_COUNT = 120;
-const frameUrl = index => `/sequence/frame${String(index + 1).padStart(3, '0')}.png`;
+const frameUrl = index => `${import.meta.env.BASE_URL}sequence/frame${String(index + 1).padStart(3, '0')}.png`;
 
 function drawCover(context, canvas, image) {
   if (!image?.complete || !image.naturalWidth) return;

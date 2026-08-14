@@ -10,7 +10,7 @@ export default function SequenceFilm() {
     const canvas = canvasRef.current;
     const context = canvas.getContext('2d');
     const image = new Image();
-    image.src = `/sequence/frame${String(frame + 1).padStart(3, '0')}.png`;
+    image.src = `${import.meta.env.BASE_URL}sequence/frame${String(frame + 1).padStart(3, '0')}.png`;
     image.onload = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = canvas.clientWidth;

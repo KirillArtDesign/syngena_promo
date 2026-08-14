@@ -11,6 +11,8 @@ import GradualBlur from './components/GradualBlur';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const assetUrl = path => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
+
 const facts = [
   ['Более 200 лидеров отрасли', 'Практики из разных регионов страны, специалисты крупных агрохолдингов, независимые хозяйства, эксперты и представители бизнеса'],
   ['88+ сортов сои на одном поле', 'Возможность увидеть результаты ведущих семенных компаний в одинаковых условиях и провести собственное сравнение'],
@@ -233,7 +235,7 @@ export default function App() {
             {program.map((item, index) => (
               <div className="program-card-wrap" key={item.title}>
                 <GlassSurface className="program-card glass-card" width="min(920px, calc(100% - var(--card-gutter)))" height="auto" borderRadius={24} backgroundOpacity={0.08} saturation={1.5} distortionScale={-115} redOffset={3} greenOffset={14} blueOffset={26}>
-                  <div className="program-card__image" style={{ backgroundImage: `url(/sequence/frame${String(item.image).padStart(3, '0')}.png)` }}><span>0{index + 1}</span></div>
+                  <div className="program-card__image" style={{ backgroundImage: `url(${assetUrl(`/sequence/frame${String(item.image).padStart(3, '0')}.png`)})` }}><span>0{index + 1}</span></div>
                   <div className="program-card__copy"><h3>{item.title}</h3><p>{item.text}</p><div className="tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
                 </GlassSurface>
               </div>
