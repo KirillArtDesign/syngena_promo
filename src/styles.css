@@ -25,7 +25,7 @@ h1, h2, h3, p { margin: 0; }
 h1, h2 { font-family: 'Tenor Sans', Georgia, serif; font-weight: 400; text-transform: uppercase; }
 
 .site-header {
-  position: fixed; z-index: 100; top: 0; left: 0; width: 100%;
+  position: absolute; z-index: 100; top: 0; left: 0; width: 100%;
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
   padding: 17px 40px; color: var(--ivory); mix-blend-mode: normal; isolation: isolate;
   transition: color .35s ease;
